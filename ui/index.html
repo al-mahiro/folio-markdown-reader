@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Folio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+<script src="/vendor/purify.min.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-side" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></symbol>
+  <symbol id="i-toc" viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h12"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 15 15.8 4.8a1.8 1.8 0 0 1 2.6 0l.8.8a1.8 1.8 0 0 1 0 2.6L9 18.4z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17.5 7H20M4 17h2.500M11 17h9"/><circle cx="15.2" cy="7" r="2.3"/><circle cx="8.8" cy="17" r="2.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.500l-11 11"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.400M19.5 4v4h-4"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3.5 18V6.500a1.5 1.5 0 0 1 1.5-1.500h4l2 2.500h8a1.5 1.5 0 0 1 1.5 1.500v9a1.5 1.5 0 0 1-1.5 1.500H5A1.5 1.5 0 0 1 3.5 18z"/></symbol>
+  <symbol id="i-new" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 7 5 5-5 5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.700l1-1"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.500h11M9 12h11M9 17.500h11"/><path d="M4.5 6.500h.01M4.5 12h.01M4.5 17.500h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-task" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12.2 2.8 2.800L16 9.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.300A8 8 0 0 1 9.7 4.500a8 8 0 1 0 9.8 9.800z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3.500v1.800M12 18.700v1.800M3.5 12h1.800M18.7 12h1.800M6 6l1.3 1.300M16.7 16.7 18 18M18 6l-1.3 1.300M7.3 16.7 6 18"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path d="M6.5 12h11"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></symbol>
+  <symbol id="i-unmax" viewBox="0 0 24 24"><rect x="6.5" y="9" width="8.5" height="8.5" rx="1.5"/><path d="M9.5 6.500h6.500a1.5 1.5 0 0 1 1.5 1.500v6.5"/></symbol>
+</svg>
+
+<header id="top">
+  <button id="b-side" title="Files (Ctrl+B)" aria-label="Files"><svg><use href="#i-side"/></svg></button>
+  <div id="tabs" role="tablist" aria-label="Open files"></div>
+  <button id="b-alltabs" title="All open tabs" aria-label="All open tabs" hidden><svg><use href="#i-chev"/></svg></button>
+  <button id="b-plus" title="New tab (Ctrl+T)" aria-label="New tab"><svg><use href="#i-new"/></svg></button>
+  <span class="grow"></span>
+  <button id="b-night" title="Night mode (Ctrl+Shift+L)" aria-label="Night mode"><svg><use href="#i-moon"/></svg></button>
+  <div id="winbtns"><button id="w-min" title="Minimise" aria-label="Minimise"><svg><use href="#i-min"/></svg></button><button id="w-max" title="Maximise" aria-label="Maximise"><svg><use href="#i-max"/></svg></button><button id="w-x" title="Close" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+</header>
+
+<aside id="side" aria-label="Your files">
+  <div class="searchbox">
+    <svg><use href="#i-find"/></svg>
+    <input id="q" type="search" placeholder="Search files and text" aria-label="Search files and text" autocomplete="off" spellcheck="false">
+  </div>
+  <div id="lib" tabindex="-1"></div>
+  <footer>
+    <button id="b-open">Open</button>
+    <button id="b-new">New note</button>
+    <span class="grow"></span>
+    <button id="b-scan" title="Look for new files" aria-label="Look for new files"><svg><use href="#i-sync"/></svg></button>
+    <button id="b-settings" title="Settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+  </footer>
+</aside>
+
+<main>
+  <section id="editor" hidden>
+    <div id="fmt"></div>
+    <textarea id="src" spellcheck="true" aria-label="Markdown text"></textarea>
+  </section>
+  <div id="view">
+    <div id="desk" tabindex="-1">
+      <div id="home" hidden></div>
+      <div id="sheet" hidden><article id="doc"></article></div>
+    </div>
+    <div id="findbar" hidden role="search">
+      <input id="find" placeholder="Find on this page" aria-label="Find on this page" autocomplete="off" spellcheck="false">
+      <span id="findn" aria-live="polite"></span>
+      <button id="f-prev" title="Previous (Shift+Enter)" aria-label="Previous"><svg><use href="#i-back"/></svg></button><button id="f-next" title="Next (Enter)" aria-label="Next"><svg><use href="#i-fwd"/></svg></button><button id="f-x" title="Close (Esc)" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div id="dock" role="toolbar" aria-label="Page tools" hidden>
+      <div id="docbar">
+        <button id="b-back" title="Back (Alt+Left)" aria-label="Back"><svg><use href="#i-back"/></svg></button><button id="b-fwd" title="Forward (Alt+Right)" aria-label="Forward"><svg><use href="#i-fwd"/></svg></button>
+        <button id="b-edit" title="Edit this file (Ctrl+E)">Edit</button>
+        <button id="b-pdf" title="Save as PDF (Ctrl+Shift+S)">Save PDF</button>
+        <button id="b-find" title="Find on this page (Ctrl+F)" aria-label="Find on this page"><svg><use href="#i-find"/></svg></button>
+        <button id="b-look" title="Text size, font and colours" aria-label="Text size, font and colours" class="aa">Aa</button>
+        <button id="b-pin" title="Pin this file" aria-label="Pin this file" aria-pressed="false"><svg><use href="#i-pin"/></svg></button>
+        <button id="b-toc" title="Contents (Ctrl+Shift+B)" aria-label="Contents"><svg><use href="#i-toc"/></svg></button>
+        <button id="b-more" title="More" aria-label="More"><svg><use href="#i-more"/></svg></button>
+      </div>
+      <div id="editbar" hidden>
+        <span id="dirty" role="status"></span>
+        <button id="b-save" class="primary" title="Save (Ctrl+S)">Save</button>
+        <button id="b-done" title="Finish editing (Esc)">Done</button>
+      </div>
+    </div>
+  </div>
+  <nav id="toc" aria-label="Contents" hidden><h2>Contents</h2><div id="toclist"></div><p id="stats"></p></nav>
+</main>
+
+<div id="menu" class="pop" role="menu" hidden></div>
+<div id="look" class="pop" hidden></div>
+<dialog id="dlg"></dialog>
+<dialog id="zoom"><img alt=""></dialog>
+<div id="drop" hidden><p>Drop to open</p></div>
+<div id="toast" role="status" hidden></div>
+<div id="edges" aria-hidden="true"><i data-d="n"></i><i data-d="s"></i><i data-d="e"></i><i data-d="w"></i><i data-d="ne"></i><i data-d="nw"></i><i data-d="se"></i><i data-d="sw"></i></div>
+</body>
+</html>
